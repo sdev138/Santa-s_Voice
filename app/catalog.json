@@ -7,7 +7,7 @@
     "price_cents": 1300,
     "checked_on": "2026-12-12",
     "interests": ["coffee"],
-    "kinds": ["dripper"],
+    "kinds": ["dripper", "brewer"],
     "reason": "A light, simple way to try pour-over coffee at home."
   },
   {
@@ -18,7 +18,7 @@
     "price_cents": 2750,
     "checked_on": "2026-12-12",
     "interests": ["coffee"],
-    "kinds": ["dripper"],
+    "kinds": ["dripper", "brewer"],
     "reason": "A small ceramic brewer for a one-cup morning ritual."
   },
   {
@@ -29,7 +29,7 @@
     "price_cents": 3050,
     "checked_on": "2026-12-12",
     "interests": ["coffee"],
-    "kinds": ["decanter", "dripper"],
+    "kinds": ["decanter", "dripper", "brewer"],
     "reason": "Brew and serve pour-over coffee in the same vessel."
   },
   {
