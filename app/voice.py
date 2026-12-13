@@ -10,10 +10,10 @@ NO_STORE = {"Cache-Control": "no-store"}
 TOKEN_URL = "https://api.elevenlabs.io/v1/convai/conversation/token"
 
 
-def credential(value: str | None) -> str:
+def credential(value: str | None, error_code: str) -> str:
     value = (value or "").strip()
     if not value or not value.isascii() or not value.isprintable():
-        raise HTTPException(503, "vault_unavailable", headers=NO_STORE)
+        raise HTTPException(503, error_code, headers=NO_STORE)
     return value
 
 
@@ -30,7 +30,7 @@ def read_field(ref: str) -> str:
         )
     except (OSError, subprocess.SubprocessError, UnicodeError):
         raise HTTPException(503, "vault_unavailable", headers=NO_STORE) from None
-    return credential(result.stdout)
+    return credential(result.stdout, "vault_unavailable")
 
 
 def session_credentials() -> tuple[str, str]:
@@ -45,8 +45,11 @@ def session_credentials() -> tuple[str, str]:
         with open(demo_path, encoding="utf-8") as stream:
             key = dotenv_values(stream=stream, interpolate=False).get("ELEVEN_LABS_API")
     except (OSError, UnicodeError):
-        raise HTTPException(503, "vault_unavailable", headers=NO_STORE) from None
-    return credential(key), credential(os.environ.get("ELEVENLABS_AGENT_ID"))
+        raise HTTPException(503, "demo_credentials_unavailable", headers=NO_STORE) from None
+    return (
+        credential(key, "demo_credentials_unavailable"),
+        credential(os.environ.get("ELEVENLABS_AGENT_ID"), "demo_credentials_unavailable"),
+    )
 
 
 def session(request: Request) -> JSONResponse:
