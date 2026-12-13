@@ -25,7 +25,9 @@ esac
 
 cd "$backend"
 uv sync --locked
-(cd "$frontend" && bun install --frozen-lockfile)
+# Pre-set the dotenv variable so Bun and Next.js cannot import its value into
+# the frontend process. Only the backend's explicit file reader needs it.
+(cd "$frontend" && ELEVEN_LABS_API='' bun install --frozen-lockfile)
 
 api_pid=""
 web_pid=""
@@ -33,16 +35,23 @@ cleanup() {
   for pid in "$web_pid" "$api_pid"; do
     if [[ -n "$pid" ]]; then kill "$pid" 2>/dev/null || true; fi
   done
+  for ((i=0; i<50; i++)); do
+    if ! kill -0 "${api_pid:-0}" 2>/dev/null && ! kill -0 "${web_pid:-0}" 2>/dev/null; then break; fi
+    sleep 0.1
+  done
+  for pid in "$web_pid" "$api_pid"; do
+    if [[ -n "$pid" ]]; then kill -KILL "$pid" 2>/dev/null || true; fi
+  done
   wait || true
 }
 trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
 
-.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 &
+.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --timeout-graceful-shutdown 3 &
 api_pid=$!
 (cd "$frontend" && exec env -u SANTA_DEMO_ENV_FILE -u ELEVENLABS_AGENT_ID \
-  node node_modules/next/dist/bin/next dev --hostname 127.0.0.1 --port 3000) &
+  ELEVEN_LABS_API='' node node_modules/next/dist/bin/next dev --hostname 127.0.0.1 --port 3000) &
 web_pid=$!
 echo "Open http://localhost:3000 when Next.js reports Ready. Press Ctrl+C here to stop both servers."
 # macOS ships Bash 3, which does not have wait -n.
