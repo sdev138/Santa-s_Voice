@@ -57,12 +57,11 @@ Recheck product, variant, US availability, checkout destination, price and date 
 - Denied microphone: explain how to grant permission and retry. Locked vault, missing CLI or timeout: return a sanitized 503. Provider rejection or malformed response: 502; busy: 429; upstream timeout: 504. Keep gift errors recoverable inside the call. When a brief changes, never leave invalid old suggestions on screen.
 - Local only: bind both processes to loopback. Next.js proxies two explicit paths to FastAPI. Check the browser origin before minting a token. This is not end-user authentication. Public exposure requires an authenticated, rate-limited token endpoint, HTTPS, an unattended vault identity, and a reviewed usage budget.
 
-## Verification criteria
+## Demo acceptance
 
-1. Automated backend tests use a fake CLI and fake ElevenLabs responses. Consecutive calls read rotated credentials. Failure paths expose no raw values. Catalog tests cover filtering, tie-breaking, limits, strict ceilings and unsupported constraints.
-2. Browser-side tests use fake audio and tool events. Verify permission denial, rapid starts, mute, interruption, cancellation, out-of-order responses, link safety, reduced motion and cleanup. Test the real Next.js rewrite against local FastAPI.
-3. One local, user-initiated live call checks Santa's sound, red blob synchronization, questions, revised budget, no-match recovery and direct links. Stop both servers afterward. External credentials and credits are required for this live check only.
-4. Pass backend tests, frontend tests, type checking, lint and production build. Inspect the browser network and logs for credential isolation. No audio, transcripts, credentials or session tokens in application logs or durable browser storage.
+The priority is a working local demo. Skip the functional test suite. Check that FastAPI starts and Next.js builds, then use one real conversation: hear Santa, see his voice move the blob, answer the gift questions, lower the budget, open a matching product and end the call. The microphone must stop and the links must remain readable. Stop both local servers after the walkthrough.
+
+The live portion needs an eligible voice, a configured private agent, available ElevenLabs credits, and an unlocked 1Password account. No audio, transcripts, credentials or session tokens in application logs or durable browser storage.
 
 ## References
 
