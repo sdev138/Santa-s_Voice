@@ -1,0 +1,19 @@
+{
+  "type": "client",
+  "name": "update_gift_brief",
+  "description": "Replace the shopping brief with all known facts after an answer or correction. Wait for results before suggesting gifts.",
+  "expects_response": true,
+  "execution_mode": "immediate",
+  "interruption_mode": "allow",
+  "response_timeout_secs": 8,
+  "parameters": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "recipient": {"type":"string","description":"Short relationship label; omit if unknown."},
+      "interests": {"type":"array","description":"Known interests only.","items":{"type":"string","description":"Lowercase interest."}},
+      "max_cents": {"type":"integer","description":"Inclusive maximum USD cents; omit if unknown."},
+      "avoid": {"type":"array","description":"Omit until answered. Empty only for explicit none.","items":{"type":"string","description":"Lowercase exclusion."}}
+    }
+  }
+}
