@@ -1,0 +1,101 @@
+[
+  {
+    "id": "v60-02",
+    "title": "V60 Plastic Dripper 02, white",
+    "merchant": "Hario USA",
+    "url": "https://www.hario-usa.com/products/v60-plastic-coffee-dripper-02?variant=32782967144581",
+    "price_cents": 1300,
+    "checked_on": "2026-12-12",
+    "interests": ["coffee"],
+    "kinds": ["dripper"],
+    "reason": "A light, simple way to try pour-over coffee at home."
+  },
+  {
+    "id": "v60-01",
+    "title": "V60 Ceramic Dripper 01, white",
+    "merchant": "Hario USA",
+    "url": "https://www.hario-usa.com/products/v60-ceramic-coffee-dripper-01?variant=32702516691077",
+    "price_cents": 2750,
+    "checked_on": "2026-12-12",
+    "interests": ["coffee"],
+    "kinds": ["dripper"],
+    "reason": "A small ceramic brewer for a one-cup morning ritual."
+  },
+  {
+    "id": "decanter",
+    "title": "V60 Drip Coffee Decanter",
+    "merchant": "Hario USA",
+    "url": "https://www.hario-usa.com/products/v60-drip-decanter",
+    "price_cents": 3050,
+    "checked_on": "2026-12-12",
+    "interests": ["coffee"],
+    "kinds": ["decanter", "dripper"],
+    "reason": "Brew and serve pour-over coffee in the same vessel."
+  },
+  {
+    "id": "press",
+    "title": "AeroPress Original",
+    "merchant": "AeroPress",
+    "url": "https://aeropress.com/products/aeropress-coffee-maker",
+    "price_cents": 3995,
+    "checked_on": "2026-12-12",
+    "interests": ["coffee"],
+    "kinds": ["brewer"],
+    "reason": "Experiment with small batches of coffee."
+  },
+  {
+    "id": "go",
+    "title": "AeroPress Go",
+    "merchant": "AeroPress",
+    "url": "https://aeropress.com/products/aeropress-go-travel-coffee-press",
+    "price_cents": 4995,
+    "checked_on": "2026-12-12",
+    "interests": ["coffee", "hiking"],
+    "kinds": ["brewer"],
+    "reason": "Packs into its travel mug for coffee at camp."
+  },
+  {
+    "id": "kraft",
+    "title": "Original Kraft Memo Books",
+    "merchant": "Field Notes",
+    "url": "https://fieldnotesbrand.com/products/original-kraft",
+    "price_cents": 1295,
+    "checked_on": "2026-12-12",
+    "interests": ["journaling"],
+    "kinds": ["notebook"],
+    "reason": "Pocket-sized pages for capturing thoughts on the go."
+  },
+  {
+    "id": "parks",
+    "title": "National Parks Memo Books",
+    "merchant": "Field Notes",
+    "url": "https://fieldnotesbrand.com/products/national-parks",
+    "price_cents": 1495,
+    "checked_on": "2026-12-12",
+    "interests": ["journaling", "hiking"],
+    "kinds": ["notebook"],
+    "reason": "Park illustrations make these a fitting place for trail notes."
+  },
+  {
+    "id": "weeks",
+    "title": "56-Week Planner",
+    "merchant": "Field Notes",
+    "url": "https://fieldnotesbrand.com/products/56-week-planner",
+    "price_cents": 1995,
+    "checked_on": "2026-12-12",
+    "interests": ["journaling"],
+    "kinds": ["planner"],
+    "reason": "Weekly spreads give a writing habit structure."
+  },
+  {
+    "id": "bottle",
+    "title": "32oz Wide Mouth Bottle",
+    "merchant": "Nalgene",
+    "url": "https://nalgene.com/product/32oz-wide-mouth-bottle/",
+    "price_cents": 1699,
+    "checked_on": "2026-12-12",
+    "interests": ["hiking"],
+    "kinds": ["bottle"],
+    "reason": "A wide opening makes this trail bottle easy to refill."
+  }
+]
